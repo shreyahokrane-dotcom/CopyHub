@@ -1,0 +1,55 @@
+<Window x:Class="UniversalCopy.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Universal Copy" Width="390" Height="540"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="True" Topmost="True" ResizeMode="NoResize">
+    <Window.Resources>
+        <Style x:Key="HeaderButton" TargetType="Button">
+            <Setter Property="Background" Value="#303030"/><Setter Property="Foreground" Value="#D5D5D5"/>
+            <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="10,5"/>
+        </Style>
+    </Window.Resources>
+    <Border Background="#202020" CornerRadius="14" BorderBrush="#3B3B3B" BorderThickness="1">
+        <Grid Margin="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid MouseLeftButtonDown="Header_Drag" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Universal Copy" Foreground="#F5F5F5" FontSize="19" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="StatusText" Text="Connect a room" Foreground="#999999" FontSize="11"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="Clear" Click="Clear_Click" Style="{StaticResource HeaderButton}" Margin="0,0,6,0"/>
+                <Button Grid.Column="2" Content="×" Click="Close_Click" Style="{StaticResource HeaderButton}" FontSize="18"/>
+            </Grid>
+            <Grid Grid.Row="1" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBox x:Name="RoomBox" Height="36" Background="#2B2B2B" Foreground="White" BorderBrush="#464646" Padding="10,7" FontSize="13"/>
+                <Button Grid.Column="1" Content="Connect" Click="Connect_Click" Background="#D84C78" Foreground="White" BorderThickness="0" Padding="16,0" Margin="8,0,0,0"/>
+            </Grid>
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl x:Name="ClipsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Click="Clip_Click" Tag="{Binding Text}" Background="Transparent" BorderThickness="0" Padding="0" HorizontalContentAlignment="Stretch">
+                                <Border Background="#2A2A2A" CornerRadius="9" Padding="12" Margin="0,0,0,8" BorderBrush="#353535" BorderThickness="1">
+                                    <Grid>
+                                        <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                        <TextBlock Text="{Binding Text}" Foreground="#F0F0F0" FontSize="13" TextWrapping="Wrap" MaxHeight="58" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Grid.Row="1" Text="{Binding Device}" Foreground="#8C8C8C" FontSize="10" Margin="0,7,0,0"/>
+                                    </Grid>
+                                </Border>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+            <Grid Grid.Row="3" Margin="0,8,0,0">
+                <CheckBox x:Name="AutoStartBox" Content="Start with Windows" Foreground="#BDBDBD" Checked="AutoStart_Changed" Unchecked="AutoStart_Changed"/>
+                <TextBlock Text="Win + Shift + U" Foreground="#777777" HorizontalAlignment="Right"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

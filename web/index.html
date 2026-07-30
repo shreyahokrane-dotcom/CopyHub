@@ -1,0 +1,90 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CopyHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20260730-2" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <nav class="nav" aria-label="Main navigation">
+          <a class="brand" href="#">
+            <span class="brand-mark" aria-hidden="true">CopyHub</span>
+          </a>
+          <div class="room-actions">
+            <label class="room-control">
+              <span>Room</span>
+              <input id="roomCode" maxlength="12" aria-label="CopyHub room code" />
+            </label>
+            <button class="link-button" id="copyRoomLink" type="button">Copy link</button>
+          </div>
+        </nav>
+
+        <section class="intro" aria-label="CopyHub introduction">
+          <h1>Your shared clipboard, always in sync.</h1>
+          <div class="access-card" aria-label="Current access ID">
+            <span>Access ID</span>
+            <strong id="accessCode">Loading...</strong>
+          </div>
+        </section>
+      </header>
+
+      <section class="copy-paste-grid" aria-label="Copy and history workspace">
+        <article class="block copy-block">
+          <div class="block-header">
+            <div>
+              <h2>Copy</h2>
+            </div>
+            <span class="device-badge">Web</span>
+          </div>
+
+          <textarea id="copyInput" aria-label="Text to copy across devices" spellcheck="true">Select or edit this text, then copy it to your connected devices. CopyHub stores the clip in your room and streams it to every device listening there.</textarea>
+
+          <div class="controls">
+            <button class="primary-button" id="copyButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 8h11v13H8z" />
+                <path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1" />
+              </svg>
+              Copy to devices
+            </button>
+            <p id="copyMeta">Ready to share with devices in this room.</p>
+          </div>
+        </article>
+
+        <article class="block paste-block">
+          <div class="block-header">
+            <div>
+              <h2>History</h2>
+            </div>
+            <span class="device-badge">Live</span>
+          </div>
+
+          <div class="paste-output" id="pasteOutput" aria-live="polite">Waiting for copied text...</div>
+
+          <div class="controls">
+            <button class="secondary-button" id="pasteButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 4h6" />
+                <path d="M10 2h4v4h-4z" />
+                <path d="M6 5h-.5A1.5 1.5 0 0 0 4 6.5v14A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5v-14A1.5 1.5 0 0 0 18.5 5H18" />
+                <path d="M8 13h8" />
+                <path d="M8 17h5" />
+              </svg>
+              History here
+            </button>
+            <p id="pasteMeta">Listening for clips in this room.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="script.js?v=20260730-2"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "175584823182",
+    "project_id": "universal-copy-bb41d",
+    "storage_bucket": "universal-copy-bb41d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:175584823182:android:0ccf9221e48e10d67706df",
+        "android_client_info": {
+          "package_name": "com.example.universalcopy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlHOiRNGgRbyIalZOmEJNdXp4vrp4pvvI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
